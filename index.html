@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برق ستوديو — كل التطبيقات</title>
+<meta name="description" content="كل تطبيقات برق ستوديو في مكان واحد: أدوات عربية تعمل بدون إنترنت — نصوص، وقت، أموال، صور، حساب، تنظيم وألعاب.">
+<meta name="theme-color" content="#23367b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://barqstudio-labs.github.io/">
+<style>
+:root{
+  --bg:#f7f4ee;--surface:#ffffff;--ink:#292118;--ink-2:#6b6256;--line:#e3dcd0;
+  --brand:#23367b;--brand-ink:#ffffff;--r-card:12px;--pad:16px;--header-h:52px;
+  --disabled-bg:#e7e0d4;--disabled-ink:#5f574c;color-scheme:light;
+}
+html[data-theme="dark"]{
+  --bg:#14161c;--surface:#1c1f27;--ink:#eef0f4;--ink-2:#a7adba;--line:#2b303b;
+  --brand:#8fa2e8;--brand-ink:#10131a;--disabled-bg:#262a33;--disabled-ink:#a7adba;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Readex Pro","Noto Naskh Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.6}
+.k-top{position:sticky;top:0;z-index:10;height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{width:32px;height:32px;border-radius:9px;color:var(--brand);flex:none}
+.brand b{font-size:17px;font-weight:600}
+.k-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+main{max-width:820px;margin:0 auto;padding:12px 16px 40px}
+.sub{display:block;margin:0 2px 12px;font-size:12px;color:var(--ink-2)}
+.search{position:relative;margin-bottom:12px}
+.search input{width:100%;min-height:46px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:15px}
+.search input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.count{margin:0 2px 10px;font-size:12px;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+.app{display:flex;align-items:center;gap:12px;padding:var(--pad);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);text-decoration:none;color:inherit;box-shadow:0 1px 2px rgba(41,33,24,.06)}
+.app:hover,.app:focus-visible{border-color:var(--brand);outline:none}
+.ico{width:40px;height:40px;border-radius:10px;flex:none;background:var(--bg);object-fit:contain}
+.meta{display:flex;flex-direction:column;min-width:0}
+.meta b{font-size:17px;font-weight:600}
+.meta .d{font-size:12px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:12px;color:var(--ink-2);font-size:13px;text-align:center}
+footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-2);text-align:center}
+footer a{color:var(--ink-2)}
+@media (min-width:560px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header class="k-top">
+  <div class="brand">
+    <svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="currentColor"/><g fill="#f7f4ee"><rect x="104" y="300" width="72" height="112" rx="14"/><rect x="220" y="228" width="72" height="184" rx="14"/><rect x="336" y="140" width="72" height="272" rx="14"/></g><path d="M96 168h330" stroke="#f7f4ee" stroke-width="22" stroke-linecap="round" opacity=".55"/></svg>
+    <b>كل التطبيقات</b>
+  </div>
+  <button class="k-icon" type="button" id="themeBtn" aria-label="الوضع الليلي" aria-pressed="false">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" fill="currentColor"/></svg>
+  </button>
+</header>
+<main>
+  <small class="sub">28 تطبيق عربي يعمل بدون إنترنت</small>
+  <div class="search">
+    <input id="q" type="search" placeholder="دوّر على تطبيق…" aria-label="ابحث في التطبيقات">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="تصفية بالتصنيف">
+    <button class="chip" type="button" data-cat="" aria-pressed="true">الكل</button><button class="chip" type="button" data-cat="نصوص">نصوص</button><button class="chip" type="button" data-cat="وقت وتواريخ">وقت وتواريخ</button><button class="chip" type="button" data-cat="أموال">أموال</button><button class="chip" type="button" data-cat="صور وملفات">صور وملفات</button><button class="chip" type="button" data-cat="حساب وقياس">حساب وقياس</button><button class="chip" type="button" data-cat="تنظيم وعادات">تنظيم وعادات</button><button class="chip" type="button" data-cat="ألعاب">ألعاب</button>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid">
+    <a class="app" href="https://barqstudio-labs.github.io/nazzif/" data-cat="نصوص" data-text="نظّف منظّف النصوص العربية">
+      <img class="ico" src="https://barqstudio-labs.github.io/nazzif/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>نظّف</b><span class="d">منظّف النصوص العربية</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/mushadhdhib/" data-cat="نصوص" data-text="مُشذِّب تنظيف وتنسيق النص العربي">
+      <img class="ico" src="https://barqstudio-labs.github.io/mushadhdhib/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>مُشذِّب</b><span class="d">تنظيف وتنسيق النص العربي</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/mufaqqit/" data-cat="نصوص" data-text="مُفقِّط المبلغ بالحروف جاهز للشيك">
+      <img class="ico" src="https://barqstudio-labs.github.io/mufaqqit/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>مُفقِّط</b><span class="d">المبلغ بالحروف جاهز للشيك</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/jadwal/" data-cat="نصوص" data-text="جَدول افتح ملفات CSV العربية وحوّلها لـJSON">
+      <img class="ico" src="https://barqstudio-labs.github.io/jadwal/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>جَدول</b><span class="d">افتح ملفات CSV العربية وحوّلها لـJSON</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/addad/" data-cat="وقت وتواريخ" data-text="عدّاد عدّادات تنازلية لتواريخك المهمة">
+      <img class="ico" src="https://barqstudio-labs.github.io/addad/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>عدّاد</b><span class="d">عدّادات تنازلية لتواريخك المهمة</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/taqwim/" data-cat="وقت وتواريخ" data-text="تقويم الهجري والميلادي في مكان واحد">
+      <img class="ico" src="https://barqstudio-labs.github.io/taqwim/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>تقويم</b><span class="d">الهجري والميلادي في مكان واحد</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/qayd/" data-cat="أموال" data-text="قيد تتبّع مصروفاتك">
+      <img class="ico" src="https://barqstudio-labs.github.io/qayd/apple-touch-icon.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>قيد</b><span class="d">تتبّع مصروفاتك</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/qisma/" data-cat="أموال" data-text="قسمة قسّم الفاتورة بين الأصحاب">
+      <img class="ico" src="https://barqstudio-labs.github.io/qisma/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>قسمة</b><span class="d">قسّم الفاتورة بين الأصحاب</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/jamiyati/" data-cat="أموال" data-text="جمعيتي متابعة الجمعية الشهرية: مين دفع ومين يقبض">
+      <img class="ico" src="https://barqstudio-labs.github.io/jamiyati/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>جمعيتي</b><span class="d">متابعة الجمعية الشهرية: مين دفع ومين يقبض</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/zakaty/" data-cat="أموال" data-text="زكاتي حاسبة زكاة المال والذهب بالجنيه">
+      <img class="ico" src="https://barqstudio-labs.github.io/zakaty/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>زكاتي</b><span class="d">حاسبة زكاة المال والذهب بالجنيه</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/taqsit/" data-cat="أموال" data-text="تقسيط احسب القسط الشهري وخطة السداد">
+      <img class="ico" src="https://barqstudio-labs.github.io/taqsit/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>تقسيط</b><span class="d">احسب القسط الشهري وخطة السداد</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/miyar/" data-cat="أموال" data-text="مِعيار قارن سعر الكيلو واللتر واعرف الأرخص فعلاً">
+      <img class="ico" src="https://barqstudio-labs.github.io/miyar/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>مِعيار</b><span class="d">قارن سعر الكيلو واللتر واعرف الأرخص فعلاً</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/saghar/" data-cat="صور وملفات" data-text="صغّر ضغط وتصغير الصور على جهازك">
+      <img class="ico" src="https://barqstudio-labs.github.io/saghar/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>صغّر</b><span class="d">ضغط وتصغير الصور على جهازك</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/mostanad/" data-cat="صور وملفات" data-text="مستند دمج وتقسيم صفحات PDF على جهازك">
+      <img class="ico" src="https://barqstudio-labs.github.io/mostanad/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>مستند</b><span class="d">دمج وتقسيم صفحات PDF على جهازك</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/murabba/" data-cat="صور وملفات" data-text="مُربَّع مولّد رموز QR عربي بدون إنترنت">
+      <img class="ico" src="https://barqstudio-labs.github.io/murabba/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>مُربَّع</b><span class="d">مولّد رموز QR عربي بدون إنترنت</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/rammz/" data-cat="صور وملفات" data-text="رَمْز صانع رموز QR بالعربية">
+      <img class="ico" src="https://barqstudio-labs.github.io/rammz/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>رَمْز</b><span class="d">صانع رموز QR بالعربية</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/hawwil/" data-cat="حساب وقياس" data-text="حوّل محوّل وحدات وعملات بالعربي">
+      <img class="ico" src="https://barqstudio-labs.github.io/hawwil/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>حوّل</b><span class="d">محوّل وحدات وعملات بالعربي</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/muqayasa/" data-cat="حساب وقياس" data-text="مقايسة حاسبة كميات التشطيب">
+      <img class="ico" src="https://barqstudio-labs.github.io/muqayasa/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>مقايسة</b><span class="d">حاسبة كميات التشطيب</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/azm/" data-cat="تنظيم وعادات" data-text="عزم تتبّع عاداتك اليومية بدون إنترنت">
+      <img class="ico" src="https://barqstudio-labs.github.io/azm/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>عزم</b><span class="d">تتبّع عاداتك اليومية بدون إنترنت</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/hafiz/" data-cat="تنظيم وعادات" data-text="حافظ متابعة حفظ القرآن ومراجعته">
+      <img class="ico" src="https://barqstudio-labs.github.io/hafiz/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>حافظ</b><span class="d">متابعة حفظ القرآن ومراجعته</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/muraje/" data-cat="تنظيم وعادات" data-text="مُراجِع بطاقات مراجعة بالتكرار المتباعد">
+      <img class="ico" src="https://barqstudio-labs.github.io/muraje/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>مُراجِع</b><span class="d">بطاقات مراجعة بالتكرار المتباعد</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/lawh/" data-cat="تنظيم وعادات" data-text="لَوح لوحة مهام بسيطة تعمل بدون إنترنت">
+      <img class="ico" src="https://barqstudio-labs.github.io/lawh/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>لَوح</b><span class="d">لوحة مهام بسيطة تعمل بدون إنترنت</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/sufra/" data-cat="تنظيم وعادات" data-text="سفرة خطة أكل الأسبوع وقائمة المشتريات">
+      <img class="ico" src="https://barqstudio-labs.github.io/sufra/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>سفرة</b><span class="d">خطة أكل الأسبوع وقائمة المشتريات</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/zhimni/" data-cat="تنظيم وعادات" data-text="ضماني ضمان وصيانة حاجات البيت">
+      <img class="ico" src="https://barqstudio-labs.github.io/zhimni/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>ضماني</b><span class="d">ضمان وصيانة حاجات البيت</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/salahiya/" data-cat="تنظيم وعادات" data-text="صلاحية تنبيه بتواريخ انتهاء الأوراق والوثائق">
+      <img class="ico" src="https://barqstudio-labs.github.io/salahiya/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>صلاحية</b><span class="d">تنبيه بتواريخ انتهاء الأوراق والوثائق</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/asabe/" data-cat="تنظيم وعادات" data-text="أصابع تعلّم الطباعة بالعربية على لوحة المفاتيح">
+      <img class="ico" src="https://barqstudio-labs.github.io/asabe/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>أصابع</b><span class="d">تعلّم الطباعة بالعربية على لوحة المفاتيح</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/rakkiz/" data-cat="تنظيم وعادات" data-text="ركّز - مؤقت التركيز مؤقت تركيز بسيط">
+      <img class="ico" src="https://barqstudio-labs.github.io/rakkiz/icon.svg" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>ركّز - مؤقت التركيز</b><span class="d">مؤقت تركيز بسيط</span></span>
+    </a>
+    <a class="app" href="https://barqstudio-labs.github.io/tisaa/" data-cat="ألعاب" data-text="تسعة سودوكو عربي بأكثر من ٣٠ ألف لغز">
+      <img class="ico" src="https://barqstudio-labs.github.io/tisaa/icon-192.png" alt="" width="40" height="40" loading="lazy">
+      <span class="meta"><b>تسعة</b><span class="d">سودوكو عربي بأكثر من ٣٠ ألف لغز</span></span>
+    </a>
+  </div>
+  <p class="empty" id="empty" hidden>مفيش تطبيق بالاسم ده.</p>
+  <footer>برق ستوديو · تطبيقات عربية مجانية تعمل بدون إنترنت · <a href="sitemap.xml">خريطة الموقع</a></footer>
+</main>
+<script>
+(function(){
+  var grid=document.getElementById('grid'), q=document.getElementById('q'), count=document.getElementById('count'),
+      empty=document.getElementById('empty'), chips=[].slice.call(document.querySelectorAll('.chip')),
+      items=[].slice.call(grid.querySelectorAll('.app')), cat='';
+  var ar=new Intl.NumberFormat('ar-EG');
+  function apply(){
+    var t=(q.value||'').trim(), shown=0;
+    items.forEach(function(el){
+      var okCat=!cat||el.getAttribute('data-cat')===cat;
+      var okTxt=!t||el.getAttribute('data-text').indexOf(t)>-1;
+      var show=okCat&&okTxt;
+      el.hidden=!show; if(show) shown++;
+    });
+    empty.hidden=shown>0;
+    count.textContent=shown===items.length?'كل التطبيقات ('+ar.format(items.length)+')':ar.format(shown)+' من '+ar.format(items.length);
+  }
+  q.addEventListener('input',apply);
+  chips.forEach(function(c){ c.addEventListener('click',function(){
+    chips.forEach(function(x){x.setAttribute('aria-pressed', x===c ? 'true':'false');});
+    cat=c.getAttribute('data-cat'); apply();
+  }); });
+  var tb=document.getElementById('themeBtn');
+  function setDark(d){ document.documentElement.setAttribute('data-theme', d?'dark':'light'); tb.setAttribute('aria-pressed', d?'true':'false'); try{localStorage.setItem('hub.theme', d?'dark':'light');}catch(e){} }
+  tb.addEventListener('click',function(){ setDark(document.documentElement.getAttribute('data-theme')!=='dark'); });
+  try{ if(localStorage.getItem('hub.theme')==='dark') setDark(true); }catch(e){}
+  apply();
+})();
+</script>
+</body>
+</html>
